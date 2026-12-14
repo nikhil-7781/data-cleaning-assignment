@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+build/
+dist/
+
+# Local environment files and secrets
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# Python virtual environments and generated files
+.data-clean/
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# AWS Lambda build artifacts
+api/build/
+api/function.zip
+.aws-sam/
+.serverless/
+
+# Editor and operating-system files
+.DS_Store
+.vscode/
+.idea/
