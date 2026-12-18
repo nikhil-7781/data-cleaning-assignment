@@ -42,6 +42,7 @@ with monthly as (
         count(*) filter (where is_down = true) as down,
         count(*) filter (where is_down is null) as unknown,
         count(distinct (ts_utc at time zone 'UTC')::date) as days_covered,
+        percentile_cont(0.5) within group (order by latency_ms) as p50_latency_ms,
         percentile_cont(0.95) within group (order by latency_ms) as p95_latency_ms
     from checks
     where upload_id = %s
@@ -68,9 +69,18 @@ select
     days_covered,
     days_in_month,
     days_covered < days_in_month as partial_month,
+    round(p50_latency_ms::numeric, 3)::float8 as p50_latency_ms,
     round(p95_latency_ms::numeric, 3)::float8 as p95_latency_ms
 from sized
 order by service_id, month
+"""
+
+ERROR_CODES = """
+select service_id, status_code, count(*) as checks
+from checks
+where upload_id = %s and is_down
+group by service_id, status_code
+order by service_id, status_code
 """
 
 INCIDENTS = """

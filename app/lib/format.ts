@@ -10,6 +10,10 @@ export function formatDay(timestamp: string | null) {
   return timestamp ? timestamp.slice(0, 10) : "—";
 }
 
+export function formatMs(value: number | null | undefined) {
+  return value == null ? "—" : `${Math.round(value)} ms`;
+}
+
 export function formatMinutes(minutes: number) {
   const hours = Math.floor(minutes / 60);
   const rest = minutes % 60;

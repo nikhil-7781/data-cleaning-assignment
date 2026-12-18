@@ -163,9 +163,16 @@ def stats(event, params):
         if upload_row is None:
             return respond(404, {"error": f"upload {upload_id} not found"})
         months = conn.execute(db.MONTHLY_STATS, (upload_id,)).fetchall()
+        error_codes = conn.execute(db.ERROR_CODES, (upload_id,)).fetchall()
         incident_rule = {"slow_factor": SLOW_FACTOR, "min_slots": MIN_INCIDENT_SLOTS}
         incidents = conn.execute(db.INCIDENTS, {"upload_id": upload_id, **incident_rule}).fetchall()
-    body = {"upload": upload_row, "months": months, "incidents": incidents, "incident_rule": incident_rule}
+    body = {
+        "upload": upload_row,
+        "months": months,
+        "error_codes": error_codes,
+        "incidents": incidents,
+        "incident_rule": incident_rule,
+    }
     return respond(200, body)
 
 

@@ -50,7 +50,14 @@ export type MonthStat = {
   days_covered: number;
   days_in_month: number;
   partial_month: boolean;
+  p50_latency_ms: number | null;
   p95_latency_ms: number | null;
+};
+
+type ErrorCodeCount = {
+  service_id: string;
+  status_code: number;
+  checks: number;
 };
 
 export type Incident = {
@@ -67,6 +74,7 @@ export type Incident = {
 export type StatsResponse = {
   upload: Upload & { report: Report };
   months: MonthStat[];
+  error_codes: ErrorCodeCount[];
   incidents: Incident[];
   incident_rule: { slow_factor: number; min_slots: number };
 };
