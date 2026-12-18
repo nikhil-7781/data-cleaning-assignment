@@ -30,6 +30,7 @@ api/build/
 api/function.zip
 .aws-sam/
 .serverless/
+data/
 
 # Editor and operating-system files
 .DS_Store
