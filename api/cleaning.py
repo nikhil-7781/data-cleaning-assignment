@@ -15,7 +15,8 @@ SLOT = timedelta(minutes=15)
 
 ISO_Z = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z")
 ISO_OFFSET = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}")
-EPOCH = re.compile(r"\d+")
+# 10 digits covers 2001-2286; shorter digit strings such as 20250410 are not epoch seconds
+EPOCH = re.compile(r"\d{10}")
 NUMBER = re.compile(r"-?\d+(\.\d+)?")
 STATUS = re.compile(r"\d+")
 
