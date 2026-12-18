@@ -208,6 +208,7 @@ def logs(event, params):
 
 
 ROUTES = {
+    "/": ("GET", list_uploads),
     "/upload": ("POST", upload),
     "/uploads": ("GET", list_uploads),
     "/stats": ("GET", stats),
