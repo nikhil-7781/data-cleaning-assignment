@@ -4,6 +4,7 @@ Upload a CSV of health-check logs, clean it in a cloud function, store it in Pos
 incidents and the underlying checks on one dashboard.
 
 - **App:** https://data-cleaning-assignment-app.vercel.app
+- **API (Lambda Function URL):** https://x6lbxekzwwix4npqez2jmiat6u0hocaj.lambda-url.ap-southeast-2.on.aws
 - **Last verified live:** 19 December 2026
 
 ---
@@ -172,7 +173,7 @@ unknown unit, or two agents disagreeing on up/down for the same slot.
 4. **Status:** codes 100–599 are valid; anything else (the `999`) becomes null, meaning *unknown*.
 5. **Exact duplicates:** dropped.
 6. **One row per service per slot:** unknown-status readings are dropped if a valid one exists. If the remaining
-   readings agree on up/down, the lowest agent id is kept. If they disagree, the slot becomes unknown and every
+   readings agree on up/down, the lowest agent id is kept. If they disagree, the slot becomes unknown (the latency shown is the first agent's) and every
    reading is written into the row's `note`. `agents_seen` lists every agent that reported the slot.
 7. **Sorted** by time, then service.
 
@@ -265,7 +266,7 @@ upload. An **incident** is **3 or more consecutive** bad slots for one service.
   unique hash plus `on conflict do nothing` lets only one store the file, and the other returns the same id with
   `already_uploaded: true`.
 - **Monthly boundaries are computed in UTC inside SQL** (`at time zone 'UTC'`), so results do not depend on the
-  database session's timezone. This was tested with the session set to India time.
+  database session's timezone.
 - **`meets_sla` compares whole numbers** (`up * 1000 >= 999 * (up + down)`), so 99.8996 % cannot round up to a pass.
 - **Logging:** one line per request and response, one per upload outcome, and the full traceback for unexpected
   errors, which return a JSON `500` instead of a bare `502`.
