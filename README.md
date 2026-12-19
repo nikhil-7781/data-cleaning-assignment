@@ -4,6 +4,8 @@ Upload a CSV of health-check logs, clean it in a cloud function, store it in Pos
 incidents and the underlying checks on one dashboard.
 
 - **App:** https://data-cleaning-assignment-app.vercel.app
+- **Last verified live:** 19 December 2026
+
 ---
 
 ## 1. Architecture
@@ -212,8 +214,8 @@ The brief asks what someone **in billing** or **on call** would want. The stats 
 **The incident rule:** a slot is *bad* if it is down **or** slower than **2×** its service's median latency in that
 upload. An **incident** is **3 or more consecutive** bad slots for one service.
 - *2×*: no check in any file sits between 1.5× and 2× the median, so the cut is clean.
-- *Consecutive (15-minute gap)*: with strict consecutiveness every logged incident already comes out as one run of
-  the logged length. Allowing a gap only glued isolated blips together.
+- *Consecutive (15-minute gap)*: with strict consecutiveness every logged incident already comes out as one run starting
+  at the logged time. Allowing a gap only glued isolated blips together.
 - *3 slots*: a judgement call, not a clean gap in the data. At a 15-minute gap, a cut-off of 2 gives 12 incidents,
   3 gives 9, and 4–6 give the log's 8. Matching the log would hide the 45-minute `svc-search` outage it misses
   (3 checks in a row, all `5xx`). The three 2-slot runs are 30-minute outages; 45 minutes of consecutive failure
@@ -226,6 +228,7 @@ upload. An **incident** is **3 or more consecutive** bad slots for one service.
 - **Error budget used (%).** Under a single 99.9 % threshold the pass/fail and availability columns already decide
   the credit. It would matter if credits were tiered (for example 10 % / 25 % / 100 %).
 - **Longest incident tile.** The incidents table already shows every duration, and each upload has 1–2 incidents.
+
 ---
 
 ## 5. Design decisions
